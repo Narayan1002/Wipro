@@ -1,0 +1,8 @@
+<nav style="padding: 10px; background: #f0f0f0;">
+  <!--<a routerLink="/" style="margin-right: 10px;">Home</a>-->
+  <a routerLink="/employee" *ngIf="isLoggedIn() && userRole === 'EMPLOYEE'" style="margin-right: 10px;">Employee Dashboard</a>
+  <a routerLink="/manager" *ngIf="isLoggedIn() && userRole === 'MANAGER'" style="margin-right: 10px;">Manager Dashboard</a>
+  <button *ngIf="isLoggedIn()" (click)="logout()" style="float: right;">Logout</button>
+</nav> 
+
+<router-outlet></router-outlet>

@@ -1,0 +1,65 @@
+<div class="container my-4">
+  <h2 class="mb-4 text-center">Team Expenses</h2>
+
+  <div class="table-responsive shadow-sm rounded bg-white p-3">
+    <table class="table table-striped table-hover align-middle">
+      <thead class="table-primary">
+        <tr>
+          <th>ID</th>
+          <th>Employee Name</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Remarks</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of expenses">
+          <td>{{ e.id }}</td>
+          <td>{{ e.employee_name }}</td>
+          <td>{{ e.description }}</td>
+          <td>${{ e.amount.toFixed(2) }}</td>
+          <td>
+            <span
+              [ngClass]="{
+                'text-warning fw-bold': e.status === 'Pending',
+                'text-success fw-bold': e.status === 'Approved',
+                'text-danger fw-bold': e.status === 'Rejected'
+              }"
+              >{{ e.status }}</span
+            >
+          </td>
+          <td>
+            <textarea *ngIf="e.status === 'Pending'"
+              [(ngModel)]="remarksMap[e.id]"
+              rows="2"
+              class="form-control"
+              placeholder="Enter remarks"
+            ></textarea>
+            <span *ngIf="e.status !== 'Pending'">{{ e.remarks }}</span></td>
+          <td class="text-center">
+            <button
+              class="btn btn-success btn-sm me-2"
+              (click)="approve(e.id)"
+              [disabled]="e.status !== 'Pending'"
+            >
+              Approve
+            </button>
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="reject(e.id)"
+              [disabled]="e.status !== 'Pending'"
+            >
+              Reject
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger mt-3">
+    {{ error }}
+  </div>
+</div>

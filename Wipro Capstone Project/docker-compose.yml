@@ -1,0 +1,77 @@
+version: "3.9"
+
+services:
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "9090:8080"
+    depends_on:
+      - auth-service
+      - expense-service
+      - manager-service
+    networks:
+      - app-net
+  
+  auth-service:
+    build:
+      context: ./auth-service
+    container_name: auth-service
+    ports:
+      - "5001:5001"
+    environment:
+      SECRET_KEY: mysecret
+      DB_PATH: /data/auth.db
+    volumes:
+      - auth_data:/data
+    networks:
+      - app-net
+
+  expense-service:
+    build:
+      context: ./expense-service
+    container_name: expense-service
+    ports:
+      - "5002:5002"
+    environment:
+      SECRET_KEY: mysecret
+      DB_PATH: /data/expense.db
+    volumes:
+      - expense_data:/data
+    networks:
+      - app-net
+
+  manager-service:
+    build:
+      context: ./manager-service
+    container_name: manager-service
+    ports:
+      - "5003:5003"
+    environment:
+      SECRET_KEY: mysecret
+      DB_PATH: /data/expense.db
+    volumes:
+      - expense_data:/data
+    depends_on:
+      - expense-service
+    networks:
+      - app-net
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: expense-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - app-net
+
+networks:
+  app-net:
+
+volumes:
+  auth_data:
+  expense_data:
